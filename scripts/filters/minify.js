@@ -13,7 +13,7 @@ hexo.extend.filter.register('after_generate', () => {
   const theme = hexo.theme.config;
   if (!theme.minify) return;
 
-  if (theme.minify.type) {
+  if (theme.minify === true || theme.minify.type) {
     hexo.route.remove('js/config.d.ts');
     hexo.route.remove('js/pjax.d.ts');
   }
