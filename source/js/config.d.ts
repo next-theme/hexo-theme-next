@@ -1,4 +1,5 @@
 declare global {
+  type Vendor = { url: string; integrity?: string; };
   interface StaticConfig {
     hostname: string;
     root: string;
@@ -7,7 +8,14 @@ declare global {
     darkmode: boolean;
     version: string;
     exturl: boolean;
-    sidebar: boolean;
+    sidebar: {
+      position: 'left' | 'right';
+      width_expanded: number;
+      width_dual_column: number;
+      display: 'post' | 'always' | 'hide' | 'remove';
+      padding: number;
+      offset: number;
+    };
     hljswrap: boolean;
     codeblock: {
       theme: {
@@ -38,7 +46,8 @@ declare global {
     pangu: boolean;
     comments: {
       style: 'tabs' | 'buttons';
-      active: 'disqus' | 'disqusjs' | 'livere' | 'gitalk' | 'utterances' | 'isso';
+      active?: 'disqus' | 'disqusjs' | 'livere' | 'gitalk' | 'utterances' | 'isso';
+      activeClass?: string;
       storage: boolean;
       lazyload: boolean;
       nav: {
@@ -82,7 +91,7 @@ declare global {
     };
     path?: string;
     localsearch?: {
-      enable: true;
+      enable: boolean;
       top_n_per_article: number;
       unescape: boolean;
       preload: boolean;
@@ -111,14 +120,14 @@ declare global {
       maxResults: number;
     };
     quicklink?: {
-      enable: true;
+      enable: boolean;
       home: boolean;
       archive: boolean;
       delay: boolean;
       timeout: number;
       priority: boolean;
       url: string;
-      ignores?: string;
+      ignores?: string | string[];
     };
     google_analytics?: {
       tracking_id: string;
@@ -128,33 +137,38 @@ declare global {
     /** @deprecated */
     growingio_analytics?: string;
     matomo?: {
-      enable: true;
+      enable: boolean;
       server_url: string;
       site_id: string;
     };
     chatra?: {
-      enable: true;
+      enable: boolean;
       async: boolean;
       id: string;
       embed?: string;
     };
-    changyan?: {
-      appid: string;
-      appkey: string;
-    };
     disqus?: {
-      enable: true;
+      enable: boolean;
       shortname: string;
       count: boolean;
+      i18n: {
+        disqus: string;
+      };
     };
     disqusjs?: {
-      enable: true;
+      enable: boolean;
       api: string;
       apikey: string;
       shortname?: string;
+      js: Vendor;
+    };
+    changyan?: {
+      enable: boolean;
+      appid: string;
+      appkey: string;
     };
     gitalk?: {
-      enable: true;
+      enable: boolean;
       github_id?: string;
       repo?: string;
       client_id?: string;
@@ -164,27 +178,29 @@ declare global {
       proxy: string;
       language?: string;
       body?: string;
+      js: Vendor;
+      path_md5: string;
     };
     isso?: string;
     utterances?: {
-      enable: true;
+      enable: boolean;
       repo: string;
       issue_term: 'pathname' | 'url' | 'title' | 'og:title';
       theme: 'github-light' | 'github-dark' | 'preferred-color-scheme' | 'github-dark-orange' | 'icy-dark' | 'dark-blue' | 'photon-dark' | 'boxy-light';
     };
     enableMath?: boolean;
     katex?: {
-      copy_tex_js: string;
+      copy_tex_js: Vendor;
     };
     mathjax?: {
-      enable: true;
+      enable: boolean;
       tags: 'none' | 'ams' | 'all';
       display_overflow: 'overflow' | 'scroll' | 'scale' | 'truncate' | 'linebreak';
-      js: string;
-      font_path: string;
+      js: Vendor;
+      font_path?: string;
     };
     firestore?: {
-      enable: true;
+      enable: boolean;
       collection: string;
       projectId: string;
     };
@@ -196,24 +212,24 @@ declare global {
       server_url: string;
     };
     mermaid?: {
-      enable: true;
+      enable: boolean;
       theme: {
         light: 'default' | 'dark' | 'forest' | 'neutral';
         dark: 'default' | 'dark' | 'forest' | 'neutral';
       },
-      js: string;
-    };
-    pdf?: {
-      object_url: string;
-      url: string;
+      js: Vendor;
     };
     wavedrom?: {
-      enable: true;
-      js: string;
+      enable: boolean;
+      js: Vendor;
     };
     wavedrom_skin?: {
-      enable: true;
-      js: string;
+      enable: boolean;
+      js: Vendor;
+    };
+    pdf?: {
+      object_url: Vendor;
+      url: string;
     };
   }
   interface NexT { }

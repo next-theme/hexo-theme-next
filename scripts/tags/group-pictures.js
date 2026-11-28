@@ -150,6 +150,7 @@ module.exports = /** @param {import('hexo')} ctx */ ctx => function(/** @type {s
 
   content = ctx.render.renderSync({ text: content, engine: 'markdown' });
 
+  /** @type {keyof typeof LAYOUTS} */
   const pictures = content.match(/(<a[^>]*>((?!<\/a)(.|\n))+<\/a>)|(<img[^>]+>)/g);
 
   return `<div class="group-picture">${templates.dispatch(pictures, group, layout)}</div>`;

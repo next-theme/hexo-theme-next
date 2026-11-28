@@ -456,9 +456,9 @@ NexT.utils = {
   },
 
   /**
-   * @param {string | Function | {url: string, integrity?: string}} src
+   * @param {string | Function | Vendor} src
    * @param {{condition?: boolean, attributes?: {id?: string, defer?: boolean, crossOrigin?: string, dataset?: Record<string, string>, [key: string]: any}, parentNode?: HTMLElement, async?: boolean}} options
-   * @param {boolean} legacyCondition
+   * @param {?boolean} legacyCondition
    * @returns {Promise<void>}
    */
   getScript(src, options = {}, legacyCondition) {
