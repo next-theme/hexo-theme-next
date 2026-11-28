@@ -3,7 +3,7 @@
 'use strict';
 
 /**
- * @typedef {import('../events/lib/navigation.js').TreeNode} TreeNode
+ * @typedef {import('../events/lib/navigation.js').MenuNode} TreeNode
  */
 
 hexo.extend.helper.register('next_menu', function(/** @type {string} */ path) {

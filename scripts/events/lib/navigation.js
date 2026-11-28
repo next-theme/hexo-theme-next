@@ -32,7 +32,7 @@ class TreeNode {
 }
 
 /**
- * @typedef {TreeNode} TreeNode
+ * @typedef {TreeNode} MenuNode
  */
 
 module.exports = /** @param {import('hexo')} hexo */ hexo => {
