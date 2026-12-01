@@ -214,21 +214,22 @@ NexT.utils = {
     const lightDarkToggle = document.querySelector('.light-dark-toggle');
     if (!lightDarkToggle) return;
 
+    const key = 'data-theme';
     const setTheme = theme => {
-      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute(key, theme);
       if (CONFIG.lightdark.switcher.storage) {
         try {
-          localStorage.setItem('theme', theme);
+          localStorage.setItem(key, theme);
         } catch {
           CONFIG.lightdark.switcher.storage = false;
         }
       }
     };
     const resetTheme = () => {
-      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.removeAttribute(key);
       if (CONFIG.lightdark.switcher.storage) {
         try {
-          localStorage.removeItem('theme');
+          localStorage.removeItem(key);
         } catch {
           CONFIG.lightdark.switcher.storage = false;
         }
@@ -237,9 +238,9 @@ NexT.utils = {
 
     if (CONFIG.lightdark.switcher.storage) {
       try {
-        const theme = localStorage.getItem('theme');
+        const theme = localStorage.getItem(key);
         if (theme) {
-          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute(key, theme);
         }
       } catch {
         CONFIG.lightdark.switcher.storage = false;
@@ -249,7 +250,7 @@ NexT.utils = {
     const media = matchMedia('(prefers-color-scheme: dark)');
     lightDarkToggle.addEventListener('click', () => {
       const isDarkMode = media.matches;
-      const theme = document.documentElement.getAttribute('data-theme');
+      const theme = document.documentElement.getAttribute(key);
       switch (theme) {
         case 'light':
           isDarkMode ? resetTheme() : setTheme('dark');

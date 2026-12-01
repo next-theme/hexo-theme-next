@@ -54,7 +54,7 @@ lightdark:
   switcher:
     enable: true
     # Setting `true` means remembering the theme selected by the visitor.
-    storage: true
+    storage: false
 
 
 
