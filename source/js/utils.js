@@ -216,17 +216,33 @@ NexT.utils = {
 
     const setTheme = theme => {
       document.documentElement.setAttribute('data-theme', theme);
-      CONFIG.lightdark.switcher.storage && localStorage.setItem('theme', theme);
+      if (CONFIG.lightdark.switcher.storage) {
+        try {
+          localStorage.setItem('theme', theme);
+        } catch {
+          CONFIG.lightdark.switcher.storage = false;
+        }
+      }
     };
     const resetTheme = () => {
       document.documentElement.removeAttribute('data-theme');
-      CONFIG.lightdark.switcher.storage && localStorage.removeItem('theme');
+      if (CONFIG.lightdark.switcher.storage) {
+        try {
+          localStorage.removeItem('theme');
+        } catch {
+          CONFIG.lightdark.switcher.storage = false;
+        }
+      }
     };
 
     if (CONFIG.lightdark.switcher.storage) {
-      const theme = localStorage.getItem('theme');
-      if (theme) {
-        document.documentElement.setAttribute('data-theme', theme);
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch {
+        CONFIG.lightdark.switcher.storage = false;
       }
     }
 
