@@ -209,31 +209,40 @@ NexT.utils = {
   },
 
   registerLightDarkToggle() {
+    if (!CONFIG.lightdark.enable || !CONFIG.lightdark.switcher.enable) return;
+
     const lightDarkToggle = document.querySelector('.light-dark-toggle');
     if (!lightDarkToggle) return;
+
+    const setTheme = theme => {
+      document.documentElement.setAttribute('data-theme', theme);
+      CONFIG.lightdark.switcher.storage && localStorage.setItem('theme', theme);
+    };
+    const resetTheme = () => {
+      document.documentElement.removeAttribute('data-theme');
+      CONFIG.lightdark.switcher.storage && localStorage.removeItem('theme');
+    };
+
+    if (CONFIG.lightdark.switcher.storage) {
+      const theme = localStorage.getItem('theme');
+      if (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    }
 
     const media = matchMedia('(prefers-color-scheme: dark)');
     lightDarkToggle.addEventListener('click', () => {
       const isDarkMode = media.matches;
-      const element = document.documentElement;
-      const theme = element.getAttribute('data-theme');
+      const theme = document.documentElement.getAttribute('data-theme');
       switch (theme) {
         case 'light':
-          if (isDarkMode) {
-            element.removeAttribute('data-theme');
-          } else {
-            element.setAttribute('data-theme', 'dark');
-          }
+          isDarkMode ? resetTheme() : setTheme('dark');
           break;
         case 'dark':
-          if (isDarkMode) {
-            element.setAttribute('data-theme', 'light');
-          } else {
-            element.removeAttribute('data-theme');
-          }
+          isDarkMode ? setTheme('light') : resetTheme();
           break;
         default:
-          element.setAttribute('data-theme', isDarkMode ? 'light' : 'dark');
+          setTheme(isDarkMode ? 'light' : 'dark');
           break;
       }
     });

@@ -51,7 +51,10 @@ lightdark:
   # Add @supports (color: light-dark(red, red)) check
   check_supports: true
   # Show the light-dark mode switcher in the site.
-  switcher: true
+  switcher:
+    enable: true
+    # Setting `true` means remembering the theme selected by the visitor.
+    storage: true
 
 
 
