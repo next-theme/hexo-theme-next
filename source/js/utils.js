@@ -208,6 +208,63 @@ NexT.utils = {
     });
   },
 
+  registerLightDarkToggle() {
+    if (!CONFIG.lightdark.enable || !CONFIG.lightdark.switcher.enable) return;
+
+    const lightDarkToggle = document.querySelector('.light-dark-toggle');
+    if (!lightDarkToggle) return;
+
+    const key = 'data-theme';
+    const setTheme = theme => {
+      document.documentElement.setAttribute(key, theme);
+      if (CONFIG.lightdark.switcher.storage) {
+        try {
+          localStorage.setItem(key, theme);
+        } catch {
+          CONFIG.lightdark.switcher.storage = false;
+        }
+      }
+    };
+    const resetTheme = () => {
+      document.documentElement.removeAttribute(key);
+      if (CONFIG.lightdark.switcher.storage) {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          CONFIG.lightdark.switcher.storage = false;
+        }
+      }
+    };
+
+    if (CONFIG.lightdark.switcher.storage) {
+      try {
+        const theme = localStorage.getItem(key);
+        if (theme) {
+          document.documentElement.setAttribute(key, theme);
+        }
+      } catch {
+        CONFIG.lightdark.switcher.storage = false;
+      }
+    }
+
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    lightDarkToggle.addEventListener('click', () => {
+      const isDarkMode = media.matches;
+      const theme = document.documentElement.getAttribute(key);
+      switch (theme) {
+        case 'light':
+          isDarkMode ? resetTheme() : setTheme('dark');
+          break;
+        case 'dark':
+          isDarkMode ? setTheme('light') : resetTheme();
+          break;
+        default:
+          setTheme(isDarkMode ? 'light' : 'dark');
+          break;
+      }
+    });
+  },
+
   /**
    * Tabs tag listener (without twitter bootstrap).
    */

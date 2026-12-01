@@ -19,6 +19,7 @@ hexo.extend.helper.register('next_config', function() {
     images    : url_for(theme.images),
     scheme    : theme.scheme,
     darkmode  : theme.darkmode,
+    lightdark : theme.lightdark,
     version   : this.next_version,
     exturl    : theme.exturl,
     sidebar   : theme.sidebar,
